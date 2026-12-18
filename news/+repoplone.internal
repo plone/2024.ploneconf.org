@@ -1,0 +1,1 @@
+Add repository.toml and migrate backend packaging to hatchling so the project can be released with repoplone 1.x. @fredvd

@@ -1,8 +1,87 @@
 # Generated from:
 # https://github.com/plone/meta/tree/main/config/default
 # See the inline comments on how to expand/tweak this configuration file
+[project]
+name = "ploneconf"
+dynamic = ["version"]
+description = "Plone Conference 2024 configuration package."
+readme = "README.md"
+license = { text = "GPL version 2" }
+requires-python = ">=3.8"
+authors = [
+    { name = "PloneGov-BR", email = "gov@plone.org.br" },
+]
+keywords = ["CMS", "Plone", "Python"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Web Environment",
+    "Framework :: Plone",
+    "Framework :: Plone :: 6.0",
+    "Framework :: Plone :: Addon",
+    "License :: OSI Approved :: GNU General Public License v2 (GPLv2)",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+]
+dependencies = [
+    "setuptools",
+    "Plone",
+    "plone.api",
+    "collective.exportimport",
+    "pas.plugins.authomatic",
+    "plone.app.multilingual",
+    "collective.volto.formsupport",
+    "collective.honeypot",
+    "collective.volto.otp",
+    "plone.exportimport",
+    "Products.Membrane",
+    "souper.plone",
+    "bcrypt",
+]
+
+[project.optional-dependencies]
+test = [
+    "Products.PrintingMailHost",
+    "zest.releaser[recommended]",
+    "zestreleaser.towncrier",
+    "plone.app.testing",
+    "plone.restapi[test]",
+    "pytest",
+    "pytest-cov",
+    "pytest-plone>=0.5.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/plone/2024.ploneconf.org"
+Source = "https://github.com/plone/2024.ploneconf.org"
+Tracker = "https://github.com/plone/2024.ploneconf.org/issues"
+
+[project.entry-points."z3c.autoinclude.plugin"]
+target = "plone"
+
+[project.scripts]
+update_i18n = "ploneconf.locales.update:update_locale"
+
 [build-system]
-requires = ["setuptools>=68.2"]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/ploneconf/__init__.py"
+
+[tool.hatch.build]
+strict-naming = true
+
+[tool.hatch.build.targets.sdist]
+exclude = [
+    "/.github",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ploneconf"]
 
 [tool.towncrier]
 directory = "news/"
@@ -14,27 +93,27 @@ underlines = ["", "", ""]
 
 [[tool.towncrier.type]]
 directory = "breaking"
-name = "Breaking changes:"
+name = "Breaking changes"
 showcontent = true
 
 [[tool.towncrier.type]]
 directory = "feature"
-name = "New features:"
+name = "New features"
 showcontent = true
 
 [[tool.towncrier.type]]
 directory = "bugfix"
-name = "Bug fixes:"
+name = "Bug fixes"
 showcontent = true
 
 [[tool.towncrier.type]]
 directory = "internal"
-name = "Internal:"
+name = "Internal"
 showcontent = true
 
 [[tool.towncrier.type]]
 directory = "documentation"
-name = "Documentation:"
+name = "Documentation"
 showcontent = true
 
 [[tool.towncrier.type]]
@@ -127,34 +206,6 @@ ignore-packages = ['plone.app.iterate', 'plone.app.upgrade', 'plone.volto', 'zes
 #    "gitpython = ['git']",
 #    "pygithub = ['github']",
 #  ]
-##
-
-[tool.check-manifest]
-ignore = [
-    ".editorconfig",
-    ".flake8",
-    ".meta.toml",
-    ".pre-commit-config.yaml",
-    "dependabot.yml",
-    "mx.ini",
-    "tox.ini",
-
-]
-ignore-bad-ideas = [
-  "*.mo",
-]
-
-# Add extra configuration options in .meta.toml:
-#  [pyproject]
-#  check_manifest_ignores = """
-#      "*.map.js",
-#      "*.pyc",
-#  """
-#  check_manifest_extra_lines = """
-#  ignore-bad-ideas = [
-#      "some/test/file/PKG-INFO",
-#  ]
-#  """
 ##
 
 
