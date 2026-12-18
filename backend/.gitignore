@@ -16,7 +16,8 @@ __pycache__/
 .tox
 .vscode/
 node_modules/
-
+.venv/
+.mxdev_cache/
 # venv / buildout related
 bin/
 develop-eggs/
